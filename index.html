@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N.I.P. // Terminal de Inteligência - Caso #01</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="terminal-container">
+    <!-- Cabeçalho e Status -->
+    <header class="top-bar">
+      <div class="agent-info">
+        <span class="badge">BR</span>
+        <div>
+          <h1>DIRETORA CLARA VASCONCELOS</h1>
+          <p>Núcleo de Inteligência Preditiva (AAN) • Setor Ártico</p>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-box">
+          <span>TEMPO RESTANTE</span>
+          <strong id="timer">15:00</strong>
+        </div>
+        <div class="metric-box">
+          <span>TENSÃO GLOBAL</span>
+          <strong id="tension" class="danger">75%</strong>
+        </div>
+        <div class="metric-box">
+          <span>CREDIBILIDADE</span>
+          <strong id="credibility" class="success">80%</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Briefing da Crise -->
+    <section class="briefing-panel">
+      <h2>⚠️ ALERTA CRÍTICO: CASO #01 — NAUTILUS IV</h2>
+      <p>
+        O navio de pesquisa <strong>Nautilus IV</strong> (República de Valéria) afundou há 40 minutos no Estreito de Órion. 
+        O Embaixador <strong>Viktor Volkov</strong> acusa a Federação Nórdica de ataque com torpedo. 
+        O Almirante <strong>Marcus Thorne</strong> pede autorização para mobilizar a frota. Analise os bancos de dados antes da reunião do Conselho.
+      </p>
+    </section>
+
+    <!-- Navegação de Abas de Dados -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('acustica', this)">📡 Boias Acústicas</button>
+      <button class="tab-btn" onclick="openTab('satelite', this)">🛰️ Satélite Térmico</button>
+      <button class="tab-btn" onclick="openTab('financeiro', this)">💰 Rastreio & Rádio</button>
+      <button class="tab-btn" onclick="openTab('equipe', this)">👥 Sala de Crise</button>
+    </nav>
+
+    <!-- Conteúdo das Abas -->
+    <main class="data-screen">
+      <!-- Aba 1: Acústica -->
+      <div id="acustica" class="tab-content active">
+        <h3>Relatório Hidroacústico — Setor 4B</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Horário (UTC)</th>
+              <th>Evento Detectado</th>
+              <th>Profundidade</th>
+              <th>Assinatura Sonora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>03:12:04</td>
+              <td>Propulsão submarina</td>
+              <td>120m</td>
+              <td>Submarino classe Kilo (Valéria)</td>
+            </tr>
+            <tr>
+              <td>03:14:50</td>
+              <td>Abertura de comporta metálica</td>
+              <td>15m</td>
+              <td>Casco interno do próprio Nautilus IV</td>
+            </tr>
+            <tr>
+              <td>03:15:02</td>
+              <td>Explosão de baixa intensidade</td>
+              <td>18m</td>
+              <td>Carga química interna (não torpedo)</td>
+            </tr>
+            <tr>
+              <td>03:15:09</td>
+              <td>Onda de choque secundária</td>
+              <td>20m</td>
+              <td>Ruptura de casco por pressão</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Aba 2: Satélite -->
+      <div id="satelite" class="tab-content">
+        <h3>Varredura Orbital Térmica — Órbita Polar</h3>
+        <ul class="log-list">
+          <li><strong>[03:10 UTC]</strong> Nenhuma embarcação ou submarino da Federação Nórdica detectado num raio de 80 km do Nautilus IV.</li>
+          <li><strong>[03:16 UTC]</strong> Duas lanchas rápidas não identificadas deixam os destroços em alta velocidade rumo a leste.</li>
+          <li><strong>[03:28 UTC]</strong> Lanchas atracam na plataforma privada <em>Aether-09</em>, operada pela megacorporação <strong>AetherCorp</strong>.</li>
+        </ul>
+        <button class="action-investigate" id="btn-inv-sat" onclick="investigar('satelite')">
+          🔍 Pedir a Kaelen para cruzar rota das lanchas (-3 min)
+        </button>
+        <div id="extra-satelite" class="extra-data hidden">
+          <strong>[RELATÓRIO KAELEN ROSS]:</strong> Clara, os transponders das lanchas estavam desligados, mas a assinatura térmica dos motores bate com embarcações de transporte de carga blindada da AetherCorp. Eles tiraram algo do navio antes de ele afundar!
+        </div>
+      </div>
+
+      <!-- Aba 3: Financeiro e Rádio -->
+      <div id="financeiro" class="tab-content">
+        <h3>Interceptações SIGINT & Fluxo Financeiro</h3>
+        <div class="quote-box">
+          <strong>Áudio VHF Interceptado (03:13 UTC — Capitão do Nautilus IV):</strong><br>
+          <em>"Carga transferida com sucesso. Preparando cargas de demolição no compartimento de lastro. Em dois minutos o mundo vai achar que os nórdicos..." [SINAL CORTADO]</em>
+        </div>
+        <p class="financial-note">
+          <strong>Alerta Bancário (02:45 UTC):</strong> Transferência criptografada de <strong>US$ 14.000.000</strong> de uma conta fantasma do Ministério de Energia de Valéria para a <em>AetherCorp Logistics</em>.
+        </p>
+        <button class="action-investigate" id="btn-inv-fin" onclick="investigar('financeiro')">
+          🔍 Rastrear manifesto da carga transferida (-4 min)
+        </button>
+        <div id="extra-financeiro" class="extra-data hidden">
+          <strong>[RELATÓRIO KAELEN ROSS]:</strong> Achei! O pagamento de US$ 14M refere-se à venda clandestina de um núcleo experimental de Pulso Eletromagnético (PEM). Valéria encenou o naufrágio para esconder o roubo/venda ilegal da própria arma!
+        </div>
+      </div>
+
+      <!-- Aba 4: Equipe -->
+      <div id="equipe" class="tab-content">
+        <h3>Comunicações da Sala de Crise</h3>
+        <div class="char-card">
+          <strong>Almirante Marcus Thorne (EUA):</strong> "Clara, o satélite mostra que um submarino valeriano estava na área. Me dê sinal verde para bloquear o estreito agora!"
+        </div>
+        <div class="char-card">
+          <strong>Secretário Henrik Lindqvist (Noruega):</strong> "Não podemos iniciar uma guerra com base em suposições, Diretora Vasconcelos. Preciso de fatos concretos para o Conselho."
+        </div>
+        <div class="char-card">
+          <strong>Dra. Evelyn Zhao (AetherCorp - Canal Privado):</strong> "Diretora Clara, a AetherCorp preza pela estabilidade no Ártico. Se mantiver o nome da nossa plataforma fora do relatório oficial, enviaremos dados exclusivos de radar para você."
+        </div>
+      </div>
+    </main>
+
+    <!-- Painel de Decisão Final -->
+    <footer class="decision-panel">
+      <h3>🎯 PARECER OFICIAL DA DIRETORA CLARA VASCONCELOS</h3>
+      <div class="decision-buttons">
+        <button class="btn-decision military" onclick="tomarDecisao('guerra')">
+          1. Apoiar Almirante Thorne (Mobilizar Frota da AAN)
+        </button>
+        <button class="btn-decision expose" onclick="tomarDecisao('expor')">
+          2. Expor Tudo na ONU (Valéria + AetherCorp)
+        </button>
+        <button class="btn-decision covert" onclick="tomarDecisao('chantagem')">
+          3. Confrontar Volkov em Sigilo (Forçar Recuo Diplomático)
+        </button>
+        <button class="btn-decision corp" onclick="tomarDecisao('acordo')">
+          4. Expor apenas Valéria (Aceitar acordo da Dra. Zhao)
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modal de Resultado -->
+    <div id="result-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="result-title">DESFECHO DA CRISE</h2>
+        <p id="result-text"></p>
+        <div id="result-stats" class="result-stats"></div>
+        <button onclick="location.reload()">Reiniciar Missão</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
